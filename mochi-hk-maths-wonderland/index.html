@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mochi's HK Maths Wonderland ✨ | P1–P6 English Maths</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            berry: '#FF6B9E',
+            berryDark: '#E0487D',
+            lilac: '#B983FF',
+            lilacLight: '#F3E8FF',
+            mint: '#6EE7B7',
+            mintLight: '#ECFDF5',
+            cream: '#FFF9F2',
+            sunshine: '#FFD166',
+            peach: '#FFAE8F'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #FFF9F2;
+      background-image:
+        radial-gradient(#FFD6E7 2px, transparent 2px),
+        radial-gradient(#E2D4FF 2px, #FFF9F2 2px);
+      background-size: 44px 44px;
+      background-position: 0 0, 22px 22px;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .bubbly { font-family: 'Fredoka', sans-serif; }
+    .btn-kawaii { transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease; }
+    .btn-kawaii:hover { transform: translateY(-3px) scale(1.02); }
+    .btn-kawaii:active { transform: translateY(3px) scale(0.98); }
+    @keyframes earWiggleLeft {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg); }
+      50% { transform: rotate(4deg); }
+      75% { transform: rotate(-6deg); }
+    }
+    @keyframes earWiggleRight {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(10deg); }
+      50% { transform: rotate(-4deg); }
+      75% { transform: rotate(6deg); }
+    }
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes happyJump {
+      0%, 100% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-20px) scale(1.07); }
+      70% { transform: translateY(-6px) scale(0.98); }
+    }
+    @keyframes funnyWobble {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-8deg); }
+      40% { transform: rotate(8deg); }
+      60% { transform: rotate(-6deg); }
+      80% { transform: rotate(6deg); }
+    }
+    @keyframes sparkleFloat {
+      0% { transform: translateY(0px) rotate(0deg) scale(0.9); opacity: 0.7; }
+      50% { transform: translateY(-14px) rotate(18deg) scale(1.15); opacity: 1; }
+      100% { transform: translateY(0px) rotate(0deg) scale(0.9); opacity: 0.7; }
+    }
+    .ear-left { transform-origin: 72px 72px; animation: earWiggleLeft 3.5s ease-in-out infinite; }
+    .ear-right { transform-origin: 128px 72px; animation: earWiggleRight 3.5s ease-in-out infinite 0.25s; }
+    .float-slow { animation: floatBounce 3.2s ease-in-out infinite; }
+    .mochi-jump { animation: happyJump 0.65s ease-in-out 2; }
+    .mochi-wobble { animation: funnyWobble 0.6s ease-in-out 1; }
+    .sparkle-anim { animation: sparkleFloat 4s ease-in-out infinite; }
+    .confetti-piece {
+      position: fixed; pointer-events: none; z-index: 9999; border-radius: 4px;
+      animation: confettiFall 1.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.4); opacity: 0; }
+    }
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #FFF0F6; }
+    ::-webkit-scrollbar-thumb { background: #FFB3D1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF6B9E; }
+    .speech-bubble::after {
+      content: ''; position: absolute; left: -12px; top: 28px;
+      border-width: 10px 14px 10px 0; border-style: solid;
+      border-color: transparent #ffffff transparent transparent;
+    }
+    @media (max-width: 767px) {
+      .speech-bubble::after {
+        left: 50%; top: -12px; transform: translateX(-50%);
+        border-width: 0 10px 14px 10px;
+        border-color: transparent transparent #ffffff transparent;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 selection:bg-pink-200">
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute top-16 left-6 text-2xl sparkle-anim">✨</div>
+    <div class="absolute top-36 right-10 text-3xl sparkle-anim" style="animation-delay: 1s;">🌸</div>
+    <div class="absolute bottom-24 left-12 text-2xl sparkle-anim" style="animation-delay: 2s;">⭐</div>
+    <div class="absolute bottom-16 right-14 text-2xl sparkle-anim" style="animation-delay: 1.5s;">🍓</div>
+  </div>
+
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 border-b-4 border-pink-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('hub')">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-400 to-purple-400 flex items-center justify-center shadow-md border-2 border-white text-2xl">🐰</div>
+        <div>
+          <h1 class="text-lg sm:text-2xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 bg-clip-text text-transparent leading-tight">Mochi's HK Maths Wonderland</h1>
+          <p class="text-xs text-slate-500 font-bold">HK EDB Primary 1–6 English Maths ✨</p>
+        </div>
+      </div>
+      <div class="flex items-center flex-wrap gap-2">
+        <button onclick="switchTab('dressup')" title="Spend Star Gems in Boutique!" class="btn-kawaii flex items-center gap-1.5 bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 px-3 py-1.5 rounded-full shadow-sm">
+          <span class="text-lg">💎</span>
+          <span id="gemCountDisplay" class="bubbly font-bold text-amber-800 text-sm sm:text-base">30</span>
+          <span class="hidden sm:inline text-xs font-extrabold text-amber-700">Gems</span>
+        </button>
+        <div class="flex items-center gap-1 bg-rose-100 border-2 border-rose-300 px-3 py-1.5 rounded-full shadow-sm" title="Correct Answer Streak!">
+          <span class="text-lg">🔥</span>
+          <span id="streakHeaderDisplay" class="bubbly font-bold text-rose-700 text-sm sm:text-base">0</span>
+        </div>
+        <button onclick="toggleWordModal(true)" class="btn-kawaii flex items-center gap-1.5 bg-purple-100 hover:bg-purple-200 border-2 border-purple-300 text-purple-800 px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm shadow-sm">
+          <span>📖</span><span>Maths Words</span>
+        </button>
+        <button id="soundToggleBtn" onclick="toggleSound()" class="btn-kawaii flex items-center gap-1 bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-300 text-emerald-800 px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm shadow-sm" aria-label="Toggle Sound Effects">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel" class="hidden md:inline">Sound ON</span>
+        </button>
+      </div>
+    </div>
+    <nav class="max-w-7xl mx-auto px-3 sm:px-6 pb-2.5 pt-1 flex items-center gap-2 overflow-x-auto">
+      <button id="tab-hub" onclick="switchTab('hub')" class="nav-tab btn-kawaii whitespace-nowrap px-4 py-2 rounded-2xl bubbly text-sm sm:text-base font-bold bg-pink-500 text-white shadow-[0_4px_0_#be185d] border-2 border-pink-600">🏰 Grade & Topic Hub</button>
+      <button id="tab-lesson" onclick="switchTab('lesson')" class="nav-tab btn-kawaii whitespace-nowrap px-4 py-2 rounded-2xl bubbly text-sm sm:text-base font-bold bg-white text-slate-700 hover:bg-pink-50 border-2 border-pink-200 shadow-[0_4px_0_#fbcfe8]">🎨 Cartoon Playground</button>
+      <button id="tab-quiz" onclick="switchTab('quiz')" class="nav-tab btn-kawaii whitespace-nowrap px-4 py-2 rounded-2xl bubbly text-sm sm:text-base font-bold bg-white text-slate-700 hover:bg-pink-50 border-2 border-pink-200 shadow-[0_4px_0_#fbcfe8]">🌟 Funny Quiz Quest</button>
+      <button id="tab-cafe" onclick="switchTab('cafe')" class="nav-tab btn-kawaii whitespace-nowrap px-4 py-2 rounded-2xl bubbly text-sm sm:text-base font-bold bg-white text-slate-700 hover:bg-pink-50 border-2 border-pink-200 shadow-[0_4px_0_#fbcfe8]">🧋 Boba & Bakery Cafe</button>
+      <button id="tab-dressup" onclick="switchTab('dressup')" class="nav-tab btn-kawaii whitespace-nowrap px-4 py-2 rounded-2xl bubbly text-sm sm:text-base font-bold bg-white text-slate-700 hover:bg-pink-50 border-2 border-pink-200 shadow-[0_4px_0_#fbcfe8]">👑 Dress-Up & Stickers</button>
+    </nav>
+  </header>
+
+  <section class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 pt-5">
+    <div class="bg-gradient-to-r from-pink-100 via-purple-100 to-amber-100 rounded-3xl p-4 sm:p-5 border-4 border-white shadow-lg flex flex-col md:flex-row items-center gap-4">
+      <div id="mochiCompanionWrapper" class="relative w-36 h-36 sm:w-40 sm:h-40 flex-shrink-0 cursor-pointer select-none" onclick="pokeMochi()" title="Click Mochi for a funny maths giggle!">
+        <div id="mochiMainSvgContainer" class="w-full h-full float-slow"></div>
+        <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-white/90 text-pink-600 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-pink-300 shadow-sm whitespace-nowrap">Tap Mochi! 💬</span>
+      </div>
+      <div class="speech-bubble relative flex-1 bg-white rounded-3xl p-4 sm:p-5 border-2 border-pink-200 shadow-sm w-full">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <div class="flex items-center gap-2">
+            <span class="bg-pink-500 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wide">Mochi Says</span>
+            <span id="currentLevelBadge" class="bg-purple-100 text-purple-700 text-xs font-extrabold px-2.5 py-0.5 rounded-full border border-purple-300">Level: P1–P2 • Addition & Subtraction Party</span>
+          </div>
+          <button onclick="tellRandomJoke()" class="text-xs font-extrabold text-pink-600 hover:text-pink-700 underline">😂 Tell Me a Maths Joke!</button>
+        </div>
+        <p id="mochiSpeechText" class="text-slate-700 font-bold text-base sm:text-lg leading-snug">"Hello superstar! Welcome to our Hong Kong Maths Wonderland! Why was the maths book sad? Because it had too many problems—let's solve them together with egg tarts and bubble tea!"</p>
+      </div>
+      <div class="hidden xl:flex items-center gap-2 flex-shrink-0">
+        <div onclick="switchTab('cafe')" class="cursor-pointer group bg-white/80 hover:bg-white rounded-2xl p-2 border-2 border-purple-200 text-center w-28 transition transform hover:-translate-y-1 shadow-sm">
+          <div id="bobaKittyMini" class="w-20 h-20 mx-auto"></div>
+          <p class="bubbly text-xs text-purple-700 font-bold">Boba Kitty</p>
+        </div>
+        <div onclick="switchTab('lesson')" class="cursor-pointer group bg-white/80 hover:bg-white rounded-2xl p-2 border-2 border-amber-200 text-center w-28 transition transform hover:-translate-y-1 shadow-sm">
+          <div id="boloBearMini" class="w-20 h-20 mx-auto"></div>
+          <p class="bubbly text-xs text-amber-800 font-bold">BoLo Bear</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-6 pb-16">
+    <section id="view-hub" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-3xl p-4 sm:p-5 border-4 border-pink-100 shadow-sm">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">✨ Pick Your Primary Level & Adventure!</h2>
+          <p class="text-sm sm:text-base text-slate-500 font-semibold">Aligned with the Hong Kong EDB Primary Mathematics Curriculum in English</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterGradeBand('ALL')" id="band-ALL" class="grade-pill btn-kawaii px-4 py-2 rounded-2xl bubbly font-bold text-sm bg-pink-500 text-white shadow-[0_3px_0_#be185d]">🌈 All P1–P6</button>
+          <button onclick="filterGradeBand('P1-P2')" id="band-P1-P2" class="grade-pill btn-kawaii px-4 py-2 rounded-2xl bubbly font-bold text-sm bg-pink-100 text-pink-800 hover:bg-pink-200">🍓 P1 – P2</button>
+          <button onclick="filterGradeBand('P3-P4')" id="band-P3-P4" class="grade-pill btn-kawaii px-4 py-2 rounded-2xl bubbly font-bold text-sm bg-purple-100 text-purple-800 hover:bg-purple-200">🧁 P3 – P4</button>
+          <button onclick="filterGradeBand('P5-P6')" id="band-P5-P6" class="grade-pill btn-kawaii px-4 py-2 rounded-2xl bubbly font-bold text-sm bg-emerald-100 text-emerald-800 hover:bg-emerald-200">🚀 P5 – P6</button>
+        </div>
+      </div>
+      <div id="topicsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <section id="view-lesson" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border-4 border-purple-200 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div id="lessonBearAvatar" class="w-16 h-16 flex-shrink-0"></div>
+          <div>
+            <span id="lessonGradeTag" class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700">P1–P2</span>
+            <h2 id="lessonTitle" class="text-2xl sm:text-3xl font-bold text-slate-800">Addition & Subtraction Party</h2>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="topicQuickSelect" class="text-xs font-extrabold text-slate-500 uppercase">Switch Topic:</label>
+          <select id="topicQuickSelect" onchange="selectTopic(this.value, 'lesson')" class="bg-purple-50 border-2 border-purple-300 text-purple-900 font-bold rounded-2xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400"></select>
+          <button onclick="switchTab('quiz')" class="btn-kawaii bg-gradient-to-r from-pink-500 to-purple-500 text-white bubbly font-bold px-4 py-2 rounded-2xl text-sm shadow-[0_4px_0_#9d174d]">🎯 Quiz This Topic!</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 border-4 border-pink-200 shadow-md flex flex-col justify-between space-y-5">
+          <div id="lessonConceptBox" class="space-y-4"></div>
+          <div class="bg-gradient-to-br from-amber-50 to-pink-50 rounded-2xl p-4 border-2 border-amber-200">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="bubbly text-lg font-bold text-amber-900">🪄 BoLo Bear's Magic Step-by-Step Trick</h3>
+              <span id="stepProgressBadge" class="text-xs font-extrabold bg-white px-2.5 py-1 rounded-full border border-amber-300 text-amber-700">Step 1 / 3</span>
+            </div>
+            <div id="stepDisplayArea" class="bg-white rounded-xl p-3.5 border border-amber-200 min-h-[88px] flex items-center text-slate-700 font-bold text-sm sm:text-base"></div>
+            <div class="flex items-center justify-between gap-2 mt-3">
+              <button onclick="prevLessonStep()" class="btn-kawaii bg-white hover:bg-amber-100 text-amber-800 border-2 border-amber-300 font-bold px-3.5 py-1.5 rounded-xl text-sm">⬅ Back</button>
+              <button onclick="nextLessonStep()" class="btn-kawaii bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold px-4 py-1.5 rounded-xl text-sm shadow-[0_3px_0_#d97706]">Next Magic Step ✨</button>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border-4 border-emerald-200 shadow-md">
+          <div class="flex items-center justify-between border-b-2 border-emerald-100 pb-3 mb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Hands-On Visual Playground</span>
+              <h3 id="playgroundTitle" class="text-xl sm:text-2xl font-bold text-slate-800">Interactive Toy Box</h3>
+            </div>
+            <span class="text-2xl">🎮</span>
+          </div>
+          <div id="playgroundContainer" class="min-h-[320px] flex flex-col justify-between"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-quiz" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border-4 border-pink-200 shadow-md flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">🏆</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Funny HK Quiz Quest</h2>
+            <p class="text-xs sm:text-sm font-bold text-slate-500">Every 3 correct answers unlocks a hilarious Maths Joke Card + Bonus Gems!</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <select id="quizTopicSelect" onchange="changeQuizTopic(this.value)" class="bg-pink-50 border-2 border-pink-300 text-pink-900 font-bold rounded-2xl px-3 py-2 text-sm focus:outline-none"></select>
+          <div class="bg-amber-100 border-2 border-amber-300 px-3.5 py-1.5 rounded-2xl flex items-center gap-1.5">
+            <span>😂 Joke Unlock:</span>
+            <span id="jokeMeterText" class="bubbly font-bold text-amber-900">0 / 3</span>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 bg-white rounded-3xl p-5 sm:p-7 border-4 border-purple-200 shadow-lg space-y-5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span id="quizBadgeTopic" class="bg-purple-100 text-purple-800 text-xs font-extrabold px-3 py-1 rounded-full border border-purple-300">P1–P2 • HK Word Problem</span>
+            <span id="quizQuestionCounter" class="text-xs font-extrabold text-slate-400 uppercase">Question #1</span>
+          </div>
+          <div class="bg-gradient-to-br from-purple-50/80 to-pink-50/80 rounded-2xl p-4 sm:p-5 border-2 border-purple-100">
+            <p id="quizQuestionText" class="text-lg sm:text-xl font-extrabold text-slate-800 leading-relaxed">Loading funny Hong Kong maths adventure...</p>
+          </div>
+          <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+          <div id="quizHintBox" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 text-amber-900 font-bold text-sm sm:text-base"></div>
+          <div id="quizFeedbackBox" class="hidden rounded-2xl p-4 border-2 font-bold text-sm sm:text-base"></div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t-2 border-slate-100">
+            <button id="hintBtn" onclick="showQuizHint()" class="btn-kawaii flex items-center gap-2 bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 bubbly font-bold px-4 py-2.5 rounded-2xl text-sm shadow-[0_3px_0_#f59e0b]">💡 Ask Mochi for a Hint</button>
+            <button id="nextQuestionBtn" onclick="loadNextQuizQuestion()" class="btn-kawaii bg-gradient-to-r from-pink-500 to-purple-500 text-white bubbly font-bold px-6 py-2.5 rounded-2xl text-base shadow-[0_4px_0_#9d174d]">Next Question ➡</button>
+          </div>
+        </div>
+        <div class="lg:col-span-4 space-y-5">
+          <div class="bg-white rounded-3xl p-5 border-4 border-pink-200 shadow-md text-center space-y-3">
+            <div id="quizMochiReactionSvg" class="w-36 h-36 mx-auto"></div>
+            <h3 id="quizMochiMoodTitle" class="bubbly text-xl font-bold text-pink-600">You Can Do It! 🌟</h3>
+            <p id="quizMochiMoodMsg" class="text-sm font-bold text-slate-600">Read the English maths words carefully! Need help with words like "altogether" or "remainder"? Click 📖 Maths Words above!</p>
+          </div>
+          <div id="unlockedJokeCard" class="bg-gradient-to-br from-yellow-100 via-amber-100 to-orange-100 rounded-3xl p-5 border-4 border-amber-300 shadow-md space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="bg-amber-400 text-amber-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full">😂 Joke Vault</span>
+              <span class="text-xl">🎉</span>
+            </div>
+            <p id="unlockedJokeText" class="font-extrabold text-amber-950 text-sm sm:text-base">Solve 3 questions correctly to unlock Mochi's SecretVIP Hong Kong Dim Sum Maths Joke!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-cafe" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border-4 border-pink-200 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b-2 border-pink-100">
+          <div class="flex items-center gap-3">
+            <div id="cafeKittyHeaderSvg" class="w-16 h-16"></div>
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-bold text-pink-600">🧋 Boba Kitty & BoLo's HK Maths Cafe</h2>
+              <p class="text-sm font-bold text-slate-500">Serve cute Hong Kong customers by solving their mental maths orders! Earn +5 💎 Gems per order!</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="cafeLevelSelect" onchange="resetCafeOrder()" class="bg-purple-50 border-2 border-purple-300 text-purple-900 font-bold rounded-2xl px-3 py-2 text-sm">
+              <option value="easy">🍓 Junior Chef (P1–P2 Mental Maths)</option>
+              <option value="medium">🧁 Master Baker (P3–P4 × ÷ & Coins)</option>
+              <option value="hard">👑 Star Barista (P5–P6 % & Fractions)</option>
+            </select>
+            <div class="bg-emerald-100 border-2 border-emerald-300 px-4 py-1.5 rounded-2xl font-extrabold text-emerald-800 text-sm">🧋 Served: <span id="cafeServedCount" class="bubbly text-lg">0</span></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-center">
+          <div class="lg:col-span-5 bg-gradient-to-b from-pink-50 via-amber-50 to-pink-100 rounded-3xl p-5 border-4 border-pink-200 text-center relative overflow-hidden">
+            <div class="inline-block bg-white/90 px-3 py-1 rounded-full text-xs font-extrabold text-pink-600 border border-pink-200 mb-2">🔔 Ding-Dong! Customer at Counter!</div>
+            <div id="cafeCustomerSvg" class="w-40 h-40 mx-auto my-2 float-slow"></div>
+            <h3 id="cafeCustomerName" class="bubbly text-xl font-bold text-slate-800">Boba Kitty</h3>
+            <div class="mt-3 bg-amber-200 border-t-4 border-amber-400 rounded-2xl p-3 flex items-center justify-around">
+              <span class="text-2xl" title="Strawberry Boba Tea">🧋</span>
+              <span class="text-2xl" title="HK Pineapple Bun">🥯</span>
+              <span class="text-2xl" title="HK Egg Tart">🥧</span>
+              <span class="text-2xl" title="Mango Pudding">🍮</span>
+            </div>
+          </div>
+          <div class="lg:col-span-7 space-y-5">
+            <div class="bg-amber-50 rounded-3xl p-5 border-4 border-dashed border-amber-300 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="bubbly text-sm uppercase tracking-wider bg-amber-300 text-amber-950 px-3 py-0.5 rounded-full font-bold">🧾 Cafe Order Ticket</span>
+                <span id="cafeItemBadge" class="text-lg font-extrabold text-pink-600">🍓 Strawberry Milk Tea</span>
+              </div>
+              <p id="cafeOrderQuestion" class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">"Meow! I want 3 cups of Bubble Tea at $12 each. How much do I pay altogether?"</p>
+            </div>
+            <div>
+              <p class="text-xs font-extrabold uppercase text-slate-400 mb-2">Tap the Correct Recipe / Total to Serve:</p>
+              <div id="cafeChoicesGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+            </div>
+            <div id="cafeFeedbackBanner" class="hidden rounded-2xl p-3.5 text-center font-extrabold text-base border-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-dressup" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-gradient-to-b from-pink-100 via-purple-100 to-white rounded-3xl p-6 border-4 border-pink-300 shadow-lg text-center flex flex-col items-center justify-between">
+          <div class="w-full flex items-center justify-between">
+            <span class="bg-white text-pink-600 text-xs font-extrabold px-3 py-1 rounded-full border border-pink-300">✨ Runway Preview</span>
+            <span class="bg-amber-100 text-amber-900 text-sm font-extrabold px-3 py-1 rounded-full border border-amber-300">💎 <span id="dressupGemCount">30</span> Gems</span>
+          </div>
+          <div id="dressupMochiStage" class="w-60 h-60 my-4 float-slow"></div>
+          <div class="space-y-2 w-full">
+            <h3 class="bubbly text-2xl font-bold text-purple-800">Mochi the Maths Bunny</h3>
+            <p class="text-xs sm:text-sm font-bold text-slate-600">Every accessory you equip stays on Mochi across the whole website! Earn more 💎 Gems in Quiz Quest & Boba Cafe!</p>
+            <button onclick="UnequipAllAccessories()" class="btn-kawaii mt-2 bg-white hover:bg-rose-50 text-rose-600 border-2 border-rose-200 font-bold px-4 py-1.5 rounded-xl text-xs">🔄 Reset Outfit</button>
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border-4 border-purple-200 shadow-md">
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-800 mb-1">👑 Mochi's Accessory Boutique</h3>
+            <p class="text-xs sm:text-sm font-bold text-slate-500 mb-4">Unlock cute gear with your Star Gems and click to wear/remove!</p>
+            <div id="accessoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
+          </div>
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border-4 border-amber-200 shadow-md">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-800">📒 Hong Kong Kawaii Sticker Album</h3>
+                <p class="text-xs sm:text-sm font-bold text-slate-500">Collect adorable Hong Kong snacks & maths badges!</p>
+              </div>
+              <span id="stickerCountBadge" class="bg-amber-100 text-amber-900 bubbly font-bold px-3 py-1 rounded-full text-sm border border-amber-300">1 / 6 Collected</span>
+            </div>
+            <div id="stickersGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="wordHelperModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col border-4 border-purple-300 shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-purple-500 via-pink-500 to-rose-400 p-4 sm:p-5 text-white flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-3xl">📖</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold">HK Primary English Maths Word Helper</h2>
+            <p class="text-xs sm:text-sm text-pink-100 font-semibold">Master important English maths words with fun cartoons & examples!</p>
+          </div>
+        </div>
+        <button onclick="toggleWordModal(false)" class="btn-kawaii bg-white/20 hover:bg-white/30 text-white rounded-full w-9 h-9 flex items-center justify-center font-extrabold text-lg">✕</button>
+      </div>
+      <div class="p-4 bg-purple-50 border-b-2 border-purple-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <input id="vocabSearchInput" type="text" oninput="renderVocabCards()" placeholder="🔍 Search English word (e.g. Remainder, Numerator, Sum, Perimeter)..." class="flex-1 bg-white border-2 border-purple-200 rounded-2xl px-4 py-2 text-sm font-bold text-slate-700 focus:outline-none focus:border-pink-400" />
+        <label class="flex items-center gap-2.5 cursor-pointer bg-white px-4 py-2 rounded-2xl border-2 border-pink-200 select-none">
+          <input id="chineseHintToggle" type="checkbox" checked onchange="renderVocabCards()" class="w-4 h-4 accent-pink-500 rounded" />
+          <span class="text-xs sm:text-sm font-extrabold text-pink-700">Show 繁體中文 Hint</span>
+        </label>
+      </div>
+      <div id="vocabCardsContainer" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+  </div>
+
+  <div id="kawaiiToast" class="fixed bottom-5 right-5 z-50 hidden bg-white border-4 border-pink-400 rounded-2xl px-4 py-3 shadow-xl flex items-center gap-2.5 max-w-xs">
+    <span id="toastEmoji" class="text-2xl">✨</span>
+    <p id="toastMessage" class="text-sm font-extrabold text-slate-800"></p>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
